@@ -1,20 +1,17 @@
+"""One line about the very specific pain of a Friday deploy."""
+
 import os
 
 LINE = (
-    "A Friday deploy is a haunted house at closing: staging smiled "
-    "on the tour, then production whispered my name from the walls at 2 a.m."
+    "I deployed on Friday at 4:59, so my weekend is now in canary: "
+    "5% dinner plans, 95% refreshing the error dashboard."
 )
 
 
-def main():
-    try:
-        os.makedirs("/output", exist_ok=True)
-        path = "/output/entry.txt"
-    except OSError:
-        os.makedirs("output", exist_ok=True)
-        path = os.path.join("output", "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+def main() -> None:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as entry:
+        entry.write(LINE + "\n")
     print(LINE)
 
 
